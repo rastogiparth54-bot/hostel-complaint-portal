@@ -10,30 +10,32 @@ import {
   ClipboardList,
 } from "lucide-react";
 import { useAuth, getDashboardPathByRole } from "../context/AuthContext";
+import ThemeToggle from "../components/ThemeToggle";
 
 const HomePage = () => {
   const { isAuthenticated, user } = useAuth();
 
   return (
-    <div className="min-h-screen bg-white text-slate-800 flex flex-col">
+    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex flex-col transition-colors duration-200">
       {/* Top Navbar */}
-      <header className="border-b border-slate-200 bg-white/90 backdrop-blur sticky top-0 z-30">
+      <header className="border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center shadow-sm">
               <Building2 className="w-5 h-5 text-white" />
             </div>
             <div>
-              <span className="font-bold text-slate-900 text-base">
+              <span className="font-bold text-slate-900 dark:text-white text-base">
                 HostelCare AI
               </span>
-              <span className="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+              <span className="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                 Smart Hostel Portal
               </span>
             </div>
           </Link>
 
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             {isAuthenticated ? (
               <Link
                 to={getDashboardPathByRole(user.role)}
@@ -152,51 +154,51 @@ const HomePage = () => {
       </section>
 
       {/* Three Roles Section */}
-      <section className="py-16 bg-slate-50">
+      <section className="py-16 bg-slate-50 dark:bg-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
               Built for Every Hostel Stakeholder
             </h2>
-            <p className="text-slate-600 mt-2 text-sm sm:text-base">
+            <p className="text-slate-600 dark:text-slate-300 mt-2 text-sm sm:text-base">
               Three dedicated role-based dashboards connected to a unified
               MongoDB database.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+            <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
                 <ClipboardList className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900">1. Student</h3>
-              <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">1. Student</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
                 Register room complaints manually or via AI Camera Inspection,
                 upload evidence photos, track live status updates, and rate
                 completed repairs.
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+            <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900">2. Warden</h3>
-              <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">2. Warden</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
                 Monitor all hostel complaints and statistics, inspect AI reports
                 and photos, adjust complaint priorities, and assign tasks to
                 maintenance staff.
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+            <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
                 <Wrench className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                 3. Maintenance Staff
               </h3>
-              <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
                 View assigned complaints with exact room locations and images,
                 update work progress, log repair notes, and mark issues as
                 Resolved.
@@ -207,8 +209,8 @@ const HomePage = () => {
       </section>
 
       {/* Footer */}
-      <footer className="mt-auto bg-white border-t border-slate-200 py-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <footer className="mt-auto bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
           <p>
             AI-Based Hostel Complaint Management Portal • B.Tech CSE (Data
             Science) FSD Mini Project
