@@ -185,10 +185,10 @@ const AICameraInspectionPage = () => {
     >
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Left: Camera / Image Capture Panel */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-bold text-slate-900 flex items-center gap-2">
-              <Camera className="w-5 h-5 text-blue-600" />
+            <h2 className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Camera className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               <span>Camera & Image Input</span>
             </h2>
             <div className="flex items-center gap-2">
@@ -196,7 +196,7 @@ const AICameraInspectionPage = () => {
                 <button
                   type="button"
                   onClick={cameraActive ? stopCamera : startCamera}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-100"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
                 >
                   {cameraActive ? (
                     <>
@@ -323,7 +323,7 @@ const AICameraInspectionPage = () => {
             />
           </div>
 
-          <div className="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs text-blue-900">
+          <div className="bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 rounded-xl p-3.5 text-xs text-blue-900 dark:text-blue-200">
             <strong>Important Note:</strong> AI camera inspection analyzes
             visible signs of damage (water stains, cracks, broken switches,
             damaged furniture, dirty washrooms) and cannot confirm hidden pipe
@@ -332,9 +332,9 @@ const AICameraInspectionPage = () => {
         </div>
 
         {/* Right: AI Analysis Result Panel */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col">
-          <h2 className="font-bold text-slate-900 flex items-center gap-2 mb-4">
-            <Sparkles className="w-5 h-5 text-blue-600" />
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col">
+          <h2 className="font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-4">
+            <Sparkles className="w-5 h-5 text-blue-600 dark:text-blue-400" />
             <span>AI Vision Diagnosis Result</span>
           </h2>
 
@@ -389,41 +389,41 @@ const AICameraInspectionPage = () => {
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3">
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                  <p className="text-xs text-slate-500">Detected Problem</p>
-                  <p className="font-bold text-slate-900 mt-0.5">
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Detected Problem</p>
+                  <p className="font-bold text-slate-900 dark:text-white mt-0.5">
                     {inspectionResult.detectedProblem}
                   </p>
                 </div>
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                  <p className="text-xs text-slate-500">Problem Category</p>
-                  <p className="font-bold text-blue-700 mt-0.5">
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Problem Category</p>
+                  <p className="font-bold text-blue-700 dark:text-blue-400 mt-0.5">
                     {inspectionResult.category}
                   </p>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                <span className="text-xs font-medium text-slate-600">
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
                   Estimated Severity Level
                 </span>
                 <PriorityBadge priority={inspectionResult.severity} />
               </div>
 
-              <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Description of Problem
                 </p>
-                <p className="text-sm text-slate-700 leading-relaxed">
+                <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
                   {inspectionResult.description}
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-200 space-y-1.5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-blue-800">
+              <div className="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 space-y-1.5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-blue-800 dark:text-blue-300">
                   Suggested Solution / Action
                 </p>
-                <p className="text-sm text-blue-950 leading-relaxed">
+                <p className="text-sm text-blue-950 dark:text-blue-100 leading-relaxed">
                   {inspectionResult.suggestedSolution}
                 </p>
               </div>
