@@ -142,13 +142,13 @@ const StaffDashboard = () => {
           return (
             <div
               key={card.label}
-              className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between"
+              className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between"
             >
               <div>
-                <p className="text-xs font-medium text-slate-500">
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   {card.label}
                 </p>
-                <p className="text-2xl font-bold text-slate-900 mt-1">
+                <p className="text-2xl font-bold text-slate-900 dark:text-white mt-1">
                   {loading ? "..." : card.value}
                 </p>
               </div>
@@ -163,9 +163,9 @@ const StaffDashboard = () => {
       </div>
 
       {/* Filter Header */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h3 className="font-bold text-slate-900">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 className="font-bold text-slate-900 dark:text-white">
             Assigned Maintenance Tasks
           </h3>
           <select
@@ -182,17 +182,17 @@ const StaffDashboard = () => {
         </div>
 
         {loading ? (
-          <div className="p-10 text-center text-sm text-slate-500">
+          <div className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
             Loading assigned tasks...
           </div>
         ) : complaints.length === 0 ? (
-          <div className="p-10 text-center text-sm text-slate-500">
+          <div className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
             No maintenance tasks assigned to you right now.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 text-xs uppercase border-b border-slate-200 dark:border-slate-800">
                 <tr>
                   <th className="px-5 py-3">Problem & Location</th>
                   <th className="px-5 py-3">Student Contact</th>
@@ -202,20 +202,20 @@ const StaffDashboard = () => {
                   <th className="px-5 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {complaints.map((c) => (
-                  <tr key={c._id} className="hover:bg-slate-50/70">
+                  <tr key={c._id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50">
                     <td className="px-5 py-4">
-                      <p className="font-semibold text-slate-900">{c.title}</p>
-                      <p className="text-xs text-blue-700 font-medium">
+                      <p className="font-semibold text-slate-900 dark:text-white">{c.title}</p>
+                      <p className="text-xs text-blue-700 dark:text-blue-400 font-medium">
                         {c.category}
                       </p>
-                      <p className="text-xs text-slate-500 mt-0.5">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                         {c.hostelBlock} • Room {c.roomNumber}
                       </p>
                     </td>
-                    <td className="px-5 py-4 text-xs text-slate-600">
-                      <p className="font-semibold text-slate-800">
+                    <td className="px-5 py-4 text-xs text-slate-600 dark:text-slate-300">
+                      <p className="font-semibold text-slate-800 dark:text-slate-100">
                         {c.student?.name}
                       </p>
                       <p>{c.student?.phone || "No phone"}</p>
@@ -226,14 +226,14 @@ const StaffDashboard = () => {
                     <td className="px-5 py-4">
                       <StatusBadge status={c.status} />
                     </td>
-                    <td className="px-5 py-4 text-xs text-slate-600 max-w-xs truncate">
+                    <td className="px-5 py-4 text-xs text-slate-600 dark:text-slate-300 max-w-xs truncate">
                       {c.staffNotes || "No notes yet"}
                     </td>
                     <td className="px-5 py-4 text-right space-x-2 whitespace-nowrap">
                       <button
                         type="button"
                         onClick={() => setSelectedComplaint(c)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-semibold"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900 text-xs font-semibold"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>View</span>
@@ -264,10 +264,10 @@ const StaffDashboard = () => {
 
       {/* Update Status & Notes Modal */}
       {updateTarget && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
+        <div className="fixed inset-0 z-50 bg-slate-900/70 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 dark:border-slate-800 fade-in">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-bold text-slate-900">
+              <h3 className="font-bold text-slate-900 dark:text-white">
                 Update Repair Status
               </h3>
               <button
