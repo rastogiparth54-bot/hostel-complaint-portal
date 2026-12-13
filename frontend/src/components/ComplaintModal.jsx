@@ -17,26 +17,26 @@ const ComplaintModal = ({ complaint, onClose }) => {
   const ai = complaint.aiInspection;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 fade-in">
+    <div className="fixed inset-0 z-50 bg-slate-900/70 flex items-center justify-center p-4 overflow-y-auto">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 dark:border-slate-800 fade-in">
         {/* Header */}
-        <div className="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex items-start justify-between gap-4 z-10">
+        <div className="sticky top-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex items-start justify-between gap-4 z-10">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-1">
               <StatusBadge status={complaint.status} />
               <PriorityBadge priority={complaint.priority} />
-              <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+              <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                 {complaint.category}
               </span>
             </div>
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
               {complaint.title}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <X className="w-5 h-5" />
           </button>
@@ -44,39 +44,39 @@ const ComplaintModal = ({ complaint, onClose }) => {
 
         <div className="p-6 space-y-6">
           {/* Basic metadata */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 dark:bg-slate-800/70 p-4 rounded-xl border border-slate-200 dark:border-slate-700 text-sm">
             <div className="flex items-start gap-2.5">
-              <MapPin className="w-4 h-4 text-blue-600 mt-0.5 shrink-0" />
+              <MapPin className="w-4 h-4 text-blue-600 dark:text-blue-400 mt-0.5 shrink-0" />
               <div>
-                <p className="text-xs text-slate-500">Location</p>
-                <p className="font-semibold text-slate-800">
+                <p className="text-xs text-slate-500 dark:text-slate-400">Location</p>
+                <p className="font-semibold text-slate-800 dark:text-slate-100">
                   {complaint.hostelBlock}, Room {complaint.roomNumber}
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-2.5">
-              <User className="w-4 h-4 text-blue-600 mt-0.5 shrink-0" />
+              <User className="w-4 h-4 text-blue-600 dark:text-blue-400 mt-0.5 shrink-0" />
               <div>
-                <p className="text-xs text-slate-500">Submitted By</p>
-                <p className="font-semibold text-slate-800">
+                <p className="text-xs text-slate-500 dark:text-slate-400">Submitted By</p>
+                <p className="font-semibold text-slate-800 dark:text-slate-100">
                   {complaint.student?.name || "Student"}
                 </p>
                 {complaint.student?.phone && (
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     {complaint.student.phone}
                   </p>
                 )}
               </div>
             </div>
             <div className="flex items-start gap-2.5">
-              <Wrench className="w-4 h-4 text-blue-600 mt-0.5 shrink-0" />
+              <Wrench className="w-4 h-4 text-blue-600 dark:text-blue-400 mt-0.5 shrink-0" />
               <div>
-                <p className="text-xs text-slate-500">Assigned Staff</p>
-                <p className="font-semibold text-slate-800">
+                <p className="text-xs text-slate-500 dark:text-slate-400">Assigned Staff</p>
+                <p className="font-semibold text-slate-800 dark:text-slate-100">
                   {complaint.assignedTo?.name || "Not Assigned Yet"}
                 </p>
                 {complaint.assignedTo?.specialization && (
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     {complaint.assignedTo.specialization}
                   </p>
                 )}
@@ -86,10 +86,10 @@ const ComplaintModal = ({ complaint, onClose }) => {
 
           {/* Description */}
           <div>
-            <h3 className="text-sm font-semibold text-slate-700 mb-1.5">
+            <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
               Complaint Description
             </h3>
-            <p className="text-sm text-slate-700 leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200">
+            <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed bg-white dark:bg-slate-800 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700">
               {complaint.description}
             </p>
           </div>
@@ -110,9 +110,9 @@ const ComplaintModal = ({ complaint, onClose }) => {
 
           {/* AI Inspection Report */}
           {ai && (
-            <div className="bg-blue-50/70 border border-blue-200 rounded-xl p-4 space-y-3">
+            <div className="bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-xl p-4 space-y-3">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-blue-800 font-bold text-sm">
+                <div className="flex items-center gap-2 text-blue-800 dark:text-blue-300 font-bold text-sm">
                   <Bot className="w-4 h-4" />
                   <span>AI Camera Inspection Report</span>
                 </div>
@@ -125,23 +125,23 @@ const ComplaintModal = ({ complaint, onClose }) => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
-                <div className="bg-white p-2.5 rounded-lg border border-blue-100">
-                  <p className="text-xs text-slate-500">Detected Problem</p>
-                  <p className="font-semibold text-slate-800">
+                <div className="bg-white dark:bg-slate-800 p-2.5 rounded-lg border border-blue-100 dark:border-slate-700">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Detected Problem</p>
+                  <p className="font-semibold text-slate-800 dark:text-white">
                     {ai.detectedProblem}
                   </p>
                 </div>
-                <div className="bg-white p-2.5 rounded-lg border border-blue-100">
-                  <p className="text-xs text-slate-500">AI Category</p>
-                  <p className="font-semibold text-slate-800">{ai.category}</p>
+                <div className="bg-white dark:bg-slate-800 p-2.5 rounded-lg border border-blue-100 dark:border-slate-700">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">AI Category</p>
+                  <p className="font-semibold text-slate-800 dark:text-white">{ai.category}</p>
                 </div>
-                <div className="bg-white p-2.5 rounded-lg border border-blue-100">
-                  <p className="text-xs text-slate-500">AI Severity</p>
-                  <p className="font-semibold text-slate-800">{ai.severity}</p>
+                <div className="bg-white dark:bg-slate-800 p-2.5 rounded-lg border border-blue-100 dark:border-slate-700">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">AI Severity</p>
+                  <p className="font-semibold text-slate-800 dark:text-white">{ai.severity}</p>
                 </div>
               </div>
 
-              <div className="text-sm text-slate-700 space-y-1">
+              <div className="text-sm text-slate-700 dark:text-slate-200 space-y-1">
                 <p>
                   <span className="font-semibold">Visual Analysis:</span>{" "}
                   {ai.description}
@@ -200,24 +200,24 @@ const ComplaintModal = ({ complaint, onClose }) => {
           {/* Status History Timeline */}
           {complaint.statusHistory?.length > 0 && (
             <div>
-              <h3 className="text-sm font-semibold text-slate-700 mb-3 flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-blue-600" />
+              <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3 flex items-center gap-1.5">
+                <Clock className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 <span>Complaint Status History</span>
               </h3>
-              <div className="space-y-2.5 border-l-2 border-blue-200 pl-4 ml-1.5">
+              <div className="space-y-2.5 border-l-2 border-blue-200 dark:border-blue-800 pl-4 ml-1.5">
                 {complaint.statusHistory.map((item, idx) => (
                   <div key={idx} className="relative text-sm">
                     <span className="w-2.5 h-2.5 rounded-full bg-blue-600 absolute -left-[21px] top-1.5" />
                     <div className="flex flex-wrap items-center gap-2">
                       <StatusBadge status={item.status} />
-                      <span className="text-xs text-slate-500">
+                      <span className="text-xs text-slate-500 dark:text-slate-400">
                         by {item.updatedByName || "System"} (
                         {item.updatedByRole}) •{" "}
                         {new Date(item.updatedAt).toLocaleString()}
                       </span>
                     </div>
                     {item.note && (
-                      <p className="text-xs text-slate-600 mt-1">{item.note}</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">{item.note}</p>
                     )}
                   </div>
                 ))}
