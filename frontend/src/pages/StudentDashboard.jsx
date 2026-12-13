@@ -119,14 +119,14 @@ const StudentDashboard = () => {
           return (
             <div
               key={card.label}
-              className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"
+              className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm"
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-medium text-slate-500">
+                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                     {card.label}
                   </p>
-                  <p className="text-2xl font-bold text-slate-900 mt-1">
+                  <p className="text-2xl font-bold text-slate-900 dark:text-white mt-1">
                     {loading ? "..." : card.value}
                   </p>
                 </div>
@@ -142,24 +142,24 @@ const StudentDashboard = () => {
       </div>
 
       {/* Recent Complaints Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-          <h3 className="font-bold text-slate-900">Recent Complaints</h3>
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 className="font-bold text-slate-900 dark:text-white">Recent Complaints</h3>
           <Link
             to="/student/my-complaints"
-            className="text-sm font-semibold text-blue-600 hover:underline"
+            className="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
           >
             View All
           </Link>
         </div>
 
         {loading ? (
-          <div className="p-8 text-center text-sm text-slate-500">
+          <div className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">
             Loading complaints...
           </div>
         ) : recentComplaints.length === 0 ? (
           <div className="p-10 text-center">
-            <p className="text-slate-600 text-sm">
+            <p className="text-slate-600 dark:text-slate-400 text-sm">
               You have not submitted any complaints yet.
             </p>
             <Link
@@ -173,7 +173,7 @@ const StudentDashboard = () => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 text-xs uppercase border-b border-slate-200 dark:border-slate-800">
                 <tr>
                   <th className="px-6 py-3">Title</th>
                   <th className="px-6 py-3">Category</th>
@@ -183,27 +183,27 @@ const StudentDashboard = () => {
                   <th className="px-6 py-3 text-right">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {recentComplaints.map((c) => (
-                  <tr key={c._id} className="hover:bg-slate-50/70">
-                    <td className="px-6 py-3.5 font-medium text-slate-900">
+                  <tr key={c._id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50">
+                    <td className="px-6 py-3.5 font-medium text-slate-900 dark:text-white">
                       {c.title}
                     </td>
-                    <td className="px-6 py-3.5 text-slate-600">{c.category}</td>
+                    <td className="px-6 py-3.5 text-slate-600 dark:text-slate-300">{c.category}</td>
                     <td className="px-6 py-3.5">
                       <PriorityBadge priority={c.priority} />
                     </td>
                     <td className="px-6 py-3.5">
                       <StatusBadge status={c.status} />
                     </td>
-                    <td className="px-6 py-3.5 text-slate-500">
+                    <td className="px-6 py-3.5 text-slate-500 dark:text-slate-400">
                       {new Date(c.createdAt).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-3.5 text-right">
                       <button
                         type="button"
                         onClick={() => setSelectedComplaint(c)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-semibold"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900 text-xs font-semibold"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>View</span>
