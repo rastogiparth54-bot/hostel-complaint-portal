@@ -106,7 +106,7 @@ const MyComplaintsPage = () => {
       subtitle="Track complaint status, view AI reports, and give feedback after resolution"
     >
       {/* Filters */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-4 mb-6 shadow-sm flex flex-col md:flex-row gap-3">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 mb-6 shadow-sm flex flex-col md:flex-row gap-3">
         <form onSubmit={handleSearchSubmit} className="flex-1 flex gap-2">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
@@ -161,19 +161,19 @@ const MyComplaintsPage = () => {
       )}
 
       {/* Complaints Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
         {loading ? (
-          <div className="p-10 text-center text-sm text-slate-500">
+          <div className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
             Loading your complaints...
           </div>
         ) : complaints.length === 0 ? (
           <div className="p-10 text-center">
-            <p className="text-slate-600 text-sm">
+            <p className="text-slate-600 dark:text-slate-400 text-sm">
               No complaints match your filter criteria.
             </p>
             <Link
               to="/student/submit-complaint"
-              className="inline-block mt-3 text-sm font-semibold text-blue-600 hover:underline"
+              className="inline-block mt-3 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
             >
               Submit a new complaint
             </Link>
@@ -181,7 +181,7 @@ const MyComplaintsPage = () => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 text-xs uppercase border-b border-slate-200 dark:border-slate-800">
                 <tr>
                   <th className="px-5 py-3">Complaint</th>
                   <th className="px-5 py-3">Category</th>
@@ -191,35 +191,35 @@ const MyComplaintsPage = () => {
                   <th className="px-5 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {complaints.map((c) => {
                   const canGiveFeedback =
                     ["Resolved", "Closed"].includes(c.status) &&
                     !c.feedback?.rating;
                   return (
-                    <tr key={c._id} className="hover:bg-slate-50/70">
+                    <tr key={c._id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50">
                       <td className="px-5 py-4">
-                        <p className="font-semibold text-slate-900">{c.title}</p>
-                        <p className="text-xs text-slate-500">
+                        <p className="font-semibold text-slate-900 dark:text-white">{c.title}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
                           {c.hostelBlock} • Room {c.roomNumber} •{" "}
                           {new Date(c.createdAt).toLocaleDateString()}
                         </p>
                       </td>
-                      <td className="px-5 py-4 text-slate-700">{c.category}</td>
+                      <td className="px-5 py-4 text-slate-700 dark:text-slate-300">{c.category}</td>
                       <td className="px-5 py-4">
                         <PriorityBadge priority={c.priority} />
                       </td>
                       <td className="px-5 py-4">
                         <StatusBadge status={c.status} />
                       </td>
-                      <td className="px-5 py-4 text-slate-600">
+                      <td className="px-5 py-4 text-slate-600 dark:text-slate-300">
                         {c.assignedTo?.name || "Unassigned"}
                       </td>
                       <td className="px-5 py-4 text-right space-x-2 whitespace-nowrap">
                         <button
                           type="button"
                           onClick={() => setSelectedComplaint(c)}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-semibold"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900 text-xs font-semibold"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           <span>Details</span>
@@ -260,10 +260,10 @@ const MyComplaintsPage = () => {
 
       {/* Feedback Modal */}
       {feedbackTarget && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
+        <div className="fixed inset-0 z-50 bg-slate-900/70 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 dark:border-slate-800 fade-in">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-bold text-slate-900">
+              <h3 className="font-bold text-slate-900 dark:text-white">
                 Submit Repair Feedback
               </h3>
               <button
