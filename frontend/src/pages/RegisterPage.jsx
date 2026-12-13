@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Building2, UserPlus, AlertCircle } from "lucide-react";
 import { useAuth, getDashboardPathByRole } from "../context/AuthContext";
+import ThemeToggle from "../components/ThemeToggle";
 
 const RegisterPage = () => {
   const { register } = useAuth();
@@ -44,27 +45,30 @@ const RegisterPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-sky-100 py-10 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-sky-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 py-10 px-4 relative transition-colors duration-200">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
       <div className="max-w-xl w-full mx-auto">
         <div className="text-center mb-6">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-blue-700 font-bold text-xl"
+            className="inline-flex items-center gap-2 text-blue-700 dark:text-blue-400 font-bold text-xl"
           >
             <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow">
               <Building2 className="w-6 h-6" />
             </div>
             <span>HostelCare AI</span>
           </Link>
-          <h1 className="text-2xl font-bold text-slate-900 mt-4">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mt-4">
             Create Your Account
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
             Register to submit and track hostel maintenance complaints
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8 fade-in">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 p-6 sm:p-8 fade-in">
           {error && (
             <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-start gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -226,7 +230,7 @@ const RegisterPage = () => {
             </button>
           </form>
 
-          <p className="text-center text-sm text-slate-600 mt-6">
+          <p className="text-center text-sm text-slate-600 dark:text-slate-400 mt-6">
             Already have an account?{" "}
             <Link
               to="/login"
