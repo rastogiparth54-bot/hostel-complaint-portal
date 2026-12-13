@@ -90,15 +90,15 @@ const ProfilePage = () => {
     >
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Profile Info Card */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-          <div className="flex items-center gap-4 pb-5 mb-5 border-b border-slate-200">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+          <div className="flex items-center gap-4 pb-5 mb-5 border-b border-slate-200 dark:border-slate-800">
             <div className="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center text-xl font-bold">
               {user?.name?.charAt(0)?.toUpperCase()}
             </div>
             <div>
-              <h2 className="font-bold text-slate-900 text-lg">{user?.name}</h2>
-              <p className="text-sm text-slate-500">{user?.email}</p>
-              <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+              <h2 className="font-bold text-slate-900 dark:text-white text-lg">{user?.name}</h2>
+              <p className="text-sm text-slate-500 dark:text-slate-400">{user?.email}</p>
+              <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                 {ROLE_LABELS[user?.role]}
               </span>
             </div>
@@ -237,10 +237,10 @@ const ProfilePage = () => {
         </div>
 
         {/* Change Password Card */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm h-fit">
-          <div className="flex items-center gap-2 mb-5 pb-4 border-b border-slate-200">
-            <KeyRound className="w-5 h-5 text-blue-600" />
-            <h2 className="font-bold text-slate-900 text-lg">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm h-fit">
+          <div className="flex items-center gap-2 mb-5 pb-4 border-b border-slate-200 dark:border-slate-800">
+            <KeyRound className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <h2 className="font-bold text-slate-900 dark:text-white text-lg">
               Change Password
             </h2>
           </div>
