@@ -138,7 +138,7 @@ const ManageComplaintsPage = () => {
       subtitle="Review images and AI inspection reports, set priority, and assign maintenance staff"
     >
       {/* Filters */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-4 mb-6 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 mb-6 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -222,19 +222,19 @@ const ManageComplaintsPage = () => {
       )}
 
       {/* Complaints Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
         {loading ? (
-          <div className="p-10 text-center text-sm text-slate-500">
+          <div className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
             Loading complaints...
           </div>
         ) : complaints.length === 0 ? (
-          <div className="p-10 text-center text-sm text-slate-500">
+          <div className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
             No complaints found for the selected filters.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 text-xs uppercase border-b border-slate-200 dark:border-slate-800">
                 <tr>
                   <th className="px-4 py-3">Complaint & Student</th>
                   <th className="px-4 py-3">Evidence</th>
@@ -244,15 +244,15 @@ const ManageComplaintsPage = () => {
                   <th className="px-4 py-3 text-right">Inspect</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {complaints.map((c) => (
-                  <tr key={c._id} className="hover:bg-slate-50/70">
+                  <tr key={c._id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50">
                     <td className="px-4 py-4 max-w-xs">
-                      <p className="font-semibold text-slate-900">{c.title}</p>
-                      <p className="text-xs text-blue-700 font-medium">
+                      <p className="font-semibold text-slate-900 dark:text-white">{c.title}</p>
+                      <p className="text-xs text-blue-700 dark:text-blue-400 font-medium">
                         {c.category}
                       </p>
-                      <p className="text-xs text-slate-500 mt-0.5">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                         {c.student?.name} • {c.hostelBlock}, Room {c.roomNumber}
                       </p>
                     </td>
