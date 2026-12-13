@@ -94,14 +94,14 @@ const WardenDashboard = () => {
           return (
             <div
               key={card.label}
-              className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"
+              className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm"
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-medium text-slate-500">
+                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                     {card.label}
                   </p>
-                  <p className="text-2xl font-bold text-slate-900 mt-1">
+                  <p className="text-2xl font-bold text-slate-900 dark:text-white mt-1">
                     {loading ? "..." : card.value}
                   </p>
                 </div>
@@ -118,15 +118,15 @@ const WardenDashboard = () => {
 
       {/* Category & Status Breakdown */}
       <div className="grid lg:grid-cols-3 gap-6 mb-6">
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-bold text-slate-900 flex items-center gap-2">
-              <BarChart3 className="w-5 h-5 text-blue-600" />
+            <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <BarChart3 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               <span>Complaints by Category</span>
             </h3>
             <Link
               to="/warden/manage-complaints"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
             >
               <span>Manage All</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -139,11 +139,11 @@ const WardenDashboard = () => {
               const widthPercent = Math.round((count / maxCategoryCount) * 100);
               return (
                 <div key={cat} className="space-y-1">
-                  <div className="flex justify-between text-xs font-medium text-slate-700">
+                  <div className="flex justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                     <span>{cat}</span>
-                    <span className="font-bold text-slate-900">{count}</span>
+                    <span className="font-bold text-slate-900 dark:text-white">{count}</span>
                   </div>
-                  <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div className="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                     <div
                       className="h-full bg-blue-600 rounded-full transition-all duration-500"
                       style={{ width: `${count === 0 ? 0 : Math.max(6, widthPercent)}%` }}
@@ -155,9 +155,9 @@ const WardenDashboard = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
           <div>
-            <h3 className="font-bold text-slate-900 mb-4">Status Summary</h3>
+            <h3 className="font-bold text-slate-900 dark:text-white mb-4">Status Summary</h3>
             <div className="space-y-3 text-sm">
               {[
                 "Pending",
@@ -168,10 +168,10 @@ const WardenDashboard = () => {
               ].map((status) => (
                 <div
                   key={status}
-                  className="flex items-center justify-between py-2 border-b border-slate-100 last:border-0"
+                  className="flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-800 last:border-0"
                 >
                   <StatusBadge status={status} />
-                  <span className="font-bold text-slate-800">
+                  <span className="font-bold text-slate-800 dark:text-slate-100">
                     {stats?.statusCounts?.[status] ?? 0}
                   </span>
                 </div>
@@ -189,29 +189,29 @@ const WardenDashboard = () => {
       </div>
 
       {/* Recent Complaints */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-          <h3 className="font-bold text-slate-900">Latest Student Complaints</h3>
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 className="font-bold text-slate-900 dark:text-white">Latest Student Complaints</h3>
           <Link
             to="/warden/manage-complaints"
-            className="text-sm font-semibold text-blue-600 hover:underline"
+            className="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
           >
             Open Full Table
           </Link>
         </div>
 
         {loading ? (
-          <div className="p-8 text-center text-sm text-slate-500">
+          <div className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">
             Loading complaints...
           </div>
         ) : recentComplaints.length === 0 ? (
-          <div className="p-8 text-center text-sm text-slate-500">
+          <div className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">
             No student complaints submitted yet.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 text-xs uppercase border-b border-slate-200 dark:border-slate-800">
                 <tr>
                   <th className="px-5 py-3">Student & Room</th>
                   <th className="px-5 py-3">Issue</th>
@@ -221,20 +221,20 @@ const WardenDashboard = () => {
                   <th className="px-5 py-3 text-right">View</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {recentComplaints.map((c) => (
-                  <tr key={c._id} className="hover:bg-slate-50/70">
+                  <tr key={c._id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50">
                     <td className="px-5 py-3.5">
-                      <p className="font-semibold text-slate-900">
+                      <p className="font-semibold text-slate-900 dark:text-white">
                         {c.student?.name || "Student"}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         {c.hostelBlock} • Room {c.roomNumber}
                       </p>
                     </td>
                     <td className="px-5 py-3.5">
-                      <p className="font-medium text-slate-800">{c.title}</p>
-                      <p className="text-xs text-slate-500">{c.category}</p>
+                      <p className="font-medium text-slate-800 dark:text-slate-200">{c.title}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">{c.category}</p>
                     </td>
                     <td className="px-5 py-3.5">
                       <PriorityBadge priority={c.priority} />
@@ -242,14 +242,14 @@ const WardenDashboard = () => {
                     <td className="px-5 py-3.5">
                       <StatusBadge status={c.status} />
                     </td>
-                    <td className="px-5 py-3.5 text-slate-600">
+                    <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">
                       {c.assignedTo?.name || "Unassigned"}
                     </td>
                     <td className="px-5 py-3.5 text-right">
                       <button
                         type="button"
                         onClick={() => setSelectedComplaint(c)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-semibold"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900 text-xs font-semibold"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>Inspect</span>
