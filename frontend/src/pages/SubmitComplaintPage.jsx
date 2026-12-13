@@ -126,15 +126,15 @@ const SubmitComplaintPage = () => {
           </div>
         )}
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
           {!aiData && (
-            <div className="mb-6 pb-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <p className="text-sm text-slate-600">
+            <div className="mb-6 pb-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p className="text-sm text-slate-600 dark:text-slate-300">
                 Want AI to automatically detect the problem from a photo?
               </p>
               <Link
                 to="/student/ai-inspection"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-semibold shrink-0"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900 text-xs font-semibold shrink-0"
               >
                 <Camera className="w-4 h-4" />
                 <span>Use AI Camera Inspection</span>
@@ -270,7 +270,7 @@ const SubmitComplaintPage = () => {
               </label>
 
               {previewUrl ? (
-                <div className="relative rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <div className="relative rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3">
                   <button
                     type="button"
                     onClick={removeImage}
@@ -286,12 +286,12 @@ const SubmitComplaintPage = () => {
                   />
                 </div>
               ) : (
-                <label className="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-blue-500 rounded-xl p-6 cursor-pointer bg-slate-50/70 transition-colors">
-                  <Upload className="w-7 h-7 text-blue-600 mb-2" />
-                  <span className="text-sm font-medium text-slate-700">
+                <label className="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 rounded-xl p-6 cursor-pointer bg-slate-50/70 dark:bg-slate-800/60 transition-colors">
+                  <Upload className="w-7 h-7 text-blue-600 dark:text-blue-400 mb-2" />
+                  <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
                     Click to upload an image (JPEG, PNG, WEBP)
                   </span>
-                  <span className="text-xs text-slate-500 mt-0.5">
+                  <span className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     Max size: 5 MB
                   </span>
                   <input
