@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useAuth, getDashboardPathByRole } from "../context/AuthContext";
 import { SAMPLE_ACCOUNTS } from "../constants/complaints";
+import ThemeToggle from "../components/ThemeToggle";
 
 const ROLE_TABS = [
   { id: "student", label: "Student", icon: GraduationCap },
@@ -65,30 +66,33 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-sky-100 flex flex-col justify-center py-10 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-sky-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 flex flex-col justify-center py-10 px-4 relative transition-colors duration-200">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
       <div className="max-w-md w-full mx-auto">
         {/* Logo header */}
         <div className="text-center mb-6">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-blue-700 font-bold text-xl"
+            className="inline-flex items-center gap-2 text-blue-700 dark:text-blue-400 font-bold text-xl"
           >
             <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow">
               <Building2 className="w-6 h-6" />
             </div>
             <span>HostelCare AI</span>
           </Link>
-          <h1 className="text-2xl font-bold text-slate-900 mt-4">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mt-4">
             Welcome Back
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
             Select your role and sign in to access your dashboard
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8 fade-in">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 p-6 sm:p-8 fade-in">
           {/* Role selector tabs */}
-          <div className="grid grid-cols-3 gap-2 bg-slate-100 p-1 rounded-xl mb-6">
+          <div className="grid grid-cols-3 gap-2 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl mb-6">
             {ROLE_TABS.map((tab) => {
               const Icon = tab.icon;
               const active = selectedRole === tab.id;
@@ -100,7 +104,7 @@ const LoginPage = () => {
                   className={`flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition-all ${
                     active
                       ? "bg-blue-600 text-white shadow-sm"
-                      : "text-slate-600 hover:text-slate-900"
+                      : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -119,7 +123,7 @@ const LoginPage = () => {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
                 Email Address
               </label>
               <input
@@ -133,7 +137,7 @@ const LoginPage = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
                 Password
               </label>
               <div className="relative">
@@ -171,8 +175,8 @@ const LoginPage = () => {
           </form>
 
           {/* Sample accounts quick-fill */}
-          <div className="mt-6 pt-5 border-t border-slate-200">
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2.5">
+          <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2.5">
               Quick Fill Sample Test Accounts (Seeded)
             </p>
             <div className="grid grid-cols-3 gap-2">
@@ -181,7 +185,7 @@ const LoginPage = () => {
                   key={acc.role}
                   type="button"
                   onClick={() => fillDemoAccount(acc)}
-                  className="px-2.5 py-1.5 rounded-lg border border-blue-200 bg-blue-50/70 hover:bg-blue-100 text-blue-800 text-xs font-medium transition-colors"
+                  className="px-2.5 py-1.5 rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50/70 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs font-medium transition-colors"
                 >
                   {acc.label}
                 </button>
@@ -189,7 +193,7 @@ const LoginPage = () => {
             </div>
           </div>
 
-          <p className="text-center text-sm text-slate-600 mt-6">
+          <p className="text-center text-sm text-slate-600 dark:text-slate-400 mt-6">
             New student?{" "}
             <Link
               to="/register"
